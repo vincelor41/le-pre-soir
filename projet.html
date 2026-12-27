@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le projet &amp; campagne Ulule — Le Pré'Soir</title>
+  <meta name="description" content="Campagne de financement participatif, paliers de sécurité et rétroplanning d'ouverture du Pré'Soir à Civray-de-Touraine." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand brand--with-logo" href="index.html">
+        <span class="brand__badge">
+          <img src="assets/logo-presoir.png" alt="Logo Le Pré'Soir" class="brand__logo" />
+        </span>
+        <span>Le Pré'Soir</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="nav">
+        <a href="histoire.html">Histoire</a>
+        <a href="projet.html" aria-current="page">Le projet</a>
+        <a href="programmation.html">Programmation</a>
+        <a href="equipe.html">L'équipe</a>
+        <a href="index.html#contact" class="btn">Soutenir / Infos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="festive-garland" aria-hidden="true"></div>
+
+  <div class="countdown-banner" data-target-date="2027-06-26T18:00:00+02:00">
+    <div class="container countdown-wrap">
+      <span class="countdown-label">Cap sur l'ouverture • 26 juin 2027</span>
+      <div class="countdown-readout" aria-live="polite">
+        <strong id="jours-restants">--</strong>
+        <span>jours restants</span>
+      </div>
+      <a href="index.html#contact" class="countdown-link">Contacter l'association</a>
+    </div>
+  </div>
+
+  <main class="section container">
+    <p class="eyebrow">Campagne Ulule • Ouverture visée : 26 juin 2027</p>
+    <h1>Le projet : sécuriser la salle pour ouvrir</h1>
+    <p class="campaign-lead">
+      Après la remise en état électrique, l'accessibilité PMR et l'aménagement des 450 m²,
+      l'objectif porte sur le désenfumage, l'extraction d'air et l'éclairage de secours.
+    </p>
+
+    <div class="campaign-progress" data-collected="0" data-target="12000">
+      <div class="progress-meta">
+        <span><strong id="montant-collecte">0 €</strong> collectés</span>
+        <span id="pourcentage-collecte">0 %</span>
+        <span>Objectif : <strong id="objectif-campagne">12 000 €</strong></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="jauge-remplissage"></div>
+      </div>
+      <p class="progress-note">
+        Sous réserve d'éligibilité et de validation du cadre fiscal : les dons sans contrepartie
+        disproportionnée peuvent ouvrir droit à un reçu fiscal.
+      </p>
+    </div>
+
+    <div class="tiers-grid">
+      <article class="tier-card">
+        <p class="tier-amount">Palier 1 • 5 000 €</p>
+        <h3>Le coup d'envoi</h3>
+        <p>Validation du dossier technique, acompte et commande des équipements de base.</p>
+      </article>
+      <article class="tier-card">
+        <p class="tier-amount">Palier 2 • 9 000 €</p>
+        <h3>Au cœur de la roche</h3>
+        <p>Pose des conduits, raccordements électriques et mise en place des flux de sécurité.</p>
+      </article>
+      <article class="tier-card tier-card--featured">
+        <p class="tier-amount">Palier 3 • 12 000 €</p>
+        <h3>Conformité &amp; ouverture</h3>
+        <p>Finalisation du chantier, passage de la commission de sécurité et cap sur le 26 juin 2027.</p>
+      </article>
+    </div>
+
+    <div class="campaign-cta">
+      <a href="https://fr.ulule.com/" class="btn" target="_blank" rel="noopener noreferrer">Participer sur Ulule</a>
+      <a href="index.html#contact" class="btn btn-outline">Contacter l'association</a>
+    </div>
+  </main>
+
+  <footer id="infos-footer" class="site-footer">
+    <div class="container">
+      <p>
+        <strong>Le Pré'Soir</strong> —
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=90+Route+Nationale+37150+Civray-de-Touraine"
+          target="_blank"
+          rel="noopener noreferrer"
+        >90, route Nationale, 37150 Civray-de-Touraine</a>
+        — 06 74 07 95 74
+      </p>
+      <p>
+        Contact : <a href="mailto:le.pre.soir.civray@gmail.com">le.pre.soir.civray@gmail.com</a>
+        • <a href="mentions-legales.html">Mentions légales</a>
+        • Site créé par Vincent Martin
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
