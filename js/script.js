@@ -126,4 +126,65 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // Page Location : envoi asynchrone vers Formspree avec retour dans #location-form-status
+  const locationForm = document.querySelector("#location-form");
+  const locationStatus = document.querySelector("#location-form-status");
+
+  if (locationForm && locationStatus) {
+    locationForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!locationForm.checkValidity()) {
+        locationStatus.textContent = "Merci de remplir tous les champs obligatoires avec des informations valides.";
+        locationStatus.className = "form-feedback is-error";
+        locationForm.reportValidity();
+        return;
+      }
+
+      const submitBtn = locationForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : "";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi en cours...";
+      }
+      locationStatus.textContent = "Envoi de votre demande en cours...";
+      locationStatus.className = "form-feedback";
+
+      try {
+        const response = await fetch(locationForm.action, {
+          method: locationForm.method || "POST",
+          body: new FormData(locationForm),
+          headers: {
+            Accept: "application/json",
+          },
+        });
+
+        if (response.ok) {
+          locationStatus.textContent =
+            "Merci ! Votre demande de pré-réservation a bien été envoyée. Nous vous recontacterons rapidement pour établir le contrat.";
+          locationStatus.className = "form-feedback";
+          locationForm.reset();
+        } else {
+          const data = await response.json().catch(() => null);
+          const errorMsg =
+            data && Array.isArray(data.errors) && data.errors.length
+              ? data.errors.map((err) => err.message).join(" ")
+              : "Une erreur est survenue lors de l'envoi. Vous pouvez aussi nous écrire par e-mail.";
+          locationStatus.textContent = errorMsg;
+          locationStatus.className = "form-feedback is-error";
+        }
+      } catch (error) {
+        locationStatus.textContent =
+          "Impossible de contacter le serveur. Vérifiez votre connexion ou écrivez-nous directement par e-mail.";
+        locationStatus.className = "form-feedback is-error";
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  }
 });

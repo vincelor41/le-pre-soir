@@ -613,3 +613,22 @@ h1 {
     padding: 1.25rem;
   }
 }
+
+.deposit-notice {
+  margin: 1.75rem 0 0;
+  padding: 1.35rem 1.6rem;
+  background: linear-gradient(135deg, #fffaf0 0%, #f6e4c4 100%);
+  border: 2px solid var(--accent-strong);
+  border-left: 8px solid var(--accent-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px rgba(143, 45, 28, 0.1);
+}
+
+.deposit-notice__text {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--accent-strong);
+  text-align: center;
+}
