@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Menu mobile
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector("#main-nav");
 
@@ -16,12 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Compteur vers l'ouverture (26 juin 2027)
   const countdownEl = document.querySelector(".countdown-banner");
   const daysEl = document.querySelector("#jours-restants");
 
   if (countdownEl && daysEl) {
     const rawDate = (countdownEl.dataset.targetDate || "2027-06-26T18:00:00+02:00").trim();
     const targetDate = new Date(rawDate);
+
     const updateCountdown = () => {
       if (Number.isNaN(targetDate.getTime())) {
         daysEl.textContent = "0";
@@ -36,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setInterval(updateCountdown, 60 * 60 * 1000);
   }
 
+  // Jauge de progression de la campagne Ulule
   const progressBox = document.querySelector(".campaign-progress");
   if (progressBox) {
     const collected = Number(progressBox.dataset.collected) || 0;
@@ -56,104 +60,70 @@ document.addEventListener("DOMContentLoaded", () => {
     if (barEl) barEl.setAttribute("aria-valuenow", String(ratio));
   }
 
-  const teamCards = Array.from(document.querySelectorAll(".team-card--interactive"));
-  const teamPanel = document.querySelector("#team-photo-panel");
-  const teamImg = document.querySelector("#team-photo-img");
-  const teamName = document.querySelector("#team-photo-name");
-  const teamRole = document.querySelector("#team-photo-role");
-  const teamClose = document.querySelector(".team-photo-panel__close");
+  // Panneau photo interactif de l'équipe (equipe.html / index.html)
+  const teamCards = document.querySelectorAll(".team-card--interactive");
+  const photoPanel = document.querySelector("#team-photo-panel");
+  const photoImg = document.querySelector("#team-photo-img");
+  const photoRole = document.querySelector("#team-photo-role");
+  const photoName = document.querySelector("#team-photo-name");
+  const photoClose = document.querySelector(".team-photo-panel__close");
 
-  if (teamCards.length && teamPanel && teamImg && teamName && teamRole) {
-    const closeTeamPanel = () => {
-      teamPanel.hidden = true;
-      teamCards.forEach((card) => {
-        card.classList.remove("is-active");
-        card.setAttribute("aria-pressed", "false");
+  if (teamCards.length && photoPanel && photoImg && photoRole && photoName) {
+    const closePanel = () => {
+      photoPanel.hidden = true;
+      teamCards.forEach((c) => {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-pressed", "false");
       });
     };
 
-    const openTeamCard = (card) => {
-      const wasActive = card.classList.contains("is-active");
-      closeTeamPanel();
-      if (wasActive) return;
-
+    const openCard = (card) => {
       const photo = card.dataset.photo || "";
       const name = card.dataset.name || "";
       const role = card.dataset.role || "";
 
-      teamImg.src = photo;
-      teamImg.alt = `Portrait de ${name}`;
-      teamName.textContent = name;
-      teamRole.textContent = role;
-
+      teamCards.forEach((c) => {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-pressed", "false");
+      });
       card.classList.add("is-active");
       card.setAttribute("aria-pressed", "true");
-      teamPanel.hidden = false;
+
+      photoImg.src = photo;
+      photoImg.alt = name ? `Portrait de ${name}` : "Portrait de l'équipe";
+      photoRole.textContent = role;
+      photoName.textContent = name;
+      photoPanel.hidden = false;
+      photoPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
     teamCards.forEach((card) => {
-      card.addEventListener("click", () => openTeamCard(card));
+      card.addEventListener("click", () => openCard(card));
       card.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          openTeamCard(card);
+          openCard(card);
         }
       });
     });
 
-    if (teamClose) {
-      teamClose.addEventListener("click", closeTeamPanel);
+    if (photoClose) {
+      photoClose.addEventListener("click", closePanel);
     }
   }
 
-  const contactForm = document.querySelector("#contact-form");
-  const feedbackEl = document.querySelector("#contact-feedback");
+  // Page Location : pré-sélection de la formule au clic sur une carte
+  const prestationSelect = document.querySelector("#prestation-select");
+  const locationCards = document.querySelectorAll(".location-card");
 
-  if (contactForm && feedbackEl) {
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-
-    contactForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      if (!contactForm.checkValidity()) {
-        feedbackEl.classList.remove("is-error");
-        feedbackEl.textContent = "Merci de remplir tous les champs obligatoires avec un e-mail valide.";
-        return;
-      }
-
-      const formData = new FormData(contactForm);
-      const sujet = String(formData.get("sujet") || "Contact");
-      formData.set("_subject", `[Le Pré'Soir] ${sujet}`);
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Envoi en cours...";
-      }
-
-      try {
-        const response = await fetch(contactForm.action, {
-          method: "POST",
-          body: formData,
-          headers: { Accept: "application/json" }
-        });
-
-        if (response.ok) {
-          feedbackEl.classList.remove("is-error");
-          feedbackEl.textContent = "Merci ! Votre message a bien été envoyé à l'association.";
-          contactForm.reset();
-        } else {
-          feedbackEl.classList.add("is-error");
-          feedbackEl.textContent = "L'envoi n'a pas abouti. Vous pouvez aussi écrire à le.pre.soir.civray@gmail.com.";
+  if (prestationSelect && locationCards.length) {
+    locationCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const value = card.dataset.prestation;
+        if (value) {
+          prestationSelect.value = value;
         }
-      } catch {
-        feedbackEl.classList.add("is-error");
-        feedbackEl.textContent = "Erreur réseau. Vérifiez votre connexion ou écrivez à le.pre.soir.civray@gmail.com.";
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Envoyer le message";
-        }
-      }
+      });
     });
   }
 });
