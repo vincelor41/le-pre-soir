@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const photoImg = document.querySelector("#team-photo-img");
   const photoRole = document.querySelector("#team-photo-role");
   const photoName = document.querySelector("#team-photo-name");
+  const photoBio = document.querySelector("#team-photo-bio");
   const photoClose = document.querySelector(".team-photo-panel__close");
 
   if (teamCards.length && photoPanel && photoImg && photoRole && photoName) {
@@ -81,6 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const photo = card.dataset.photo || "";
       const name = card.dataset.name || "";
       const role = card.dataset.role || "";
+      const bio = card.dataset.bio || "";
 
       teamCards.forEach((c) => {
         c.classList.remove("is-active");
@@ -93,6 +95,10 @@ document.addEventListener("DOMContentLoaded", () => {
       photoImg.alt = name ? `Portrait de ${name}` : "Portrait de l'équipe";
       photoRole.textContent = role;
       photoName.textContent = name;
+      if (photoBio) {
+        photoBio.textContent = bio;
+        photoBio.hidden = !bio;
+      }
       photoPanel.hidden = false;
       photoPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
